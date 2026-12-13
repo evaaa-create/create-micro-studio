@@ -37,6 +37,17 @@ const products = [
         description_uz: "Brend nomlari generatori.",
         details:"Помогает придумать название для бренда, проекта или канала.",
         price:"Бесплатно",
-        status:"Планируется"
-    }
+        status:"Первая версия"
+    },
+    {
+    id: "font-pair-pack",
+    name: "Font Pair Pack",
+    category: "Шаблоны",
+    description: "Набор готовых сочетаний шрифтов с CSS и примерами для сайтов.",
+    description_uz: "Saytlar uchun CSS va namunalar bilan tayyor shrift juftliklari to'plami.",
+    details: "Планируемый платный набор. Пока в разработке, цена не определена.",
+    details_uz: "Rejalashtirilgan pullik to'plam. Hozircha ishlab chiqilmoqda, narxi belgilanmagan.",
+    price: "Цена уточняется",
+    status: "Планируется"
+  }
 ];

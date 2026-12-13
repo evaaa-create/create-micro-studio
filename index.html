@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1 .0">
     <meta name="description" content="CREATE MICRO STUDIO — бесплатные инструменты и шаблоны для создателей сайтов и дизайна.">
     <title>CREATE MICRO STUDIO</title>
+    <meta property="og:title" content="CREATE MICRO STUDIO">
+    <meta property="og:description" content="Бесплатные инструменты и шаблоны для сайтов, дизайна и контента.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://evaaa-create.github.io/create-micro-studio/">
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="style.css">
 </head>    
@@ -12,17 +16,44 @@
        <div id="site-header"></div>
 
        <main class="container">
-        <h1>CREATE MICRO STUDIO</h1>
-        <p>Цифровые продукты и бесплатные онлайн-инструменты.</p>
-        <a class="button" href="products.html">Смотреть продукты</a>
+       <h1 data-i18n="home.title">CREATE MICRO STUDIO</h1>
+<p data-i18n="home.lead">Бесплатные инструменты и шаблоны для тех, кто создаёт сайты, дизайн и контент.</p>
 
-        <h2>Избранные продукты</h2>
-        <h2>Знакомьтесь</h2>
-        <div class="card-grid">
-       <div id="mira-slot"></div>
-       <div id="bit-slot"></div>
+<h2 data-i18n="home.toolsTitle">Бесплатные инструменты</h2>
+<div class="card-grid">
+  <div class="card">
+    <h3>Font Pair Lab</h3>
+    <p data-i18n="tools.fpl.text">Подбор сочетаний шрифтов. Первая версия.</p>
+    <a class="button" href="font-pair-lab.html" data-i18n="common.open">Открыть</a>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="tools.palette.title">Генератор палитр</h3>
+    <p data-i18n="tools.palette.text">Случайные гармоничные палитры, закрепление цветов и экспорт в CSS. Первая версия.</p>
+    <a class="button" href="palette.html" data-i18n="common.open">Открыть</a>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="tools.prompts.title">Промпты для нейросетей</h3>
+    <p data-i18n="tools.prompts.text">Конструктор промптов и подборка готовых. Первая версия.</p>
+    <a class="button" href="prompts.html" data-i18n="common.open">Открыть</a>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="tools.contrast.title">Проверка контрастности</h3>
+    <p data-i18n="tools.contrast.text">Проверка читаемости текста на фоне по стандарту WCAG. Первая версия.</p>
+    <a class="button" href="contrast.html" data-i18n="common.open">Открыть</a>
+  </div>
 </div>
-        <div id="featured-list" class="card-grid"></div>
+<p><a class="button" href="tools.html" data-i18n="home.allTools">Все инструменты</a></p>
+
+<h2 data-i18n="home.productsTitle">Из каталога</h2>
+<div class="card-grid" id="featured-list"></div>
+
+<h2 data-i18n="home.meetTitle">Знакомьтесь</h2>
+<p data-i18n="home.meetNote">Mira и Bit — наши будущие персонажи. Пока это заглушки.</p>
+<div id="mira-slot"></div>
+<div id="bit-slot"></div>v>
        </main>
        <div id="site-footer"></div>
    <script src="js/data.js"></script>

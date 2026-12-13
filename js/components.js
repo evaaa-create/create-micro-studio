@@ -1,5 +1,6 @@
 const headerHTML = `
   <header class="site-header">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Перейти к содержимому</a>
     <div class="container">
       <nav>
         <a href="index.html" data-i18n="nav.home">Главная</a>
@@ -11,20 +12,20 @@ const headerHTML = `
         <a href="about.html" data-i18n="nav.about">О студии</a>
         <a href="account.html" data-i18n="nav.account">Аккаунт</a>
         <span class="lang-switch">
-          <button type="button" data-lang="ru">RU</button>
-          <button type="button" data-lang="uz">UZ</button>
+          <button type="button" data-lang="ru" aria-label="Русский">RU</button>
+          <button type="button" data-lang="uz" aria-label="O'zbekcha">UZ</button>
         </span>
       </nav>
     </div>
   </header>
 
 `;
-const footerHTML= `
-<footer class="site-footer">
- <div class="container">
-  <p>&copy;2026 CREATE MICRO STUDIO</p>
- </div>
-</footer>
+const footerHTML = `
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 CREATE MICRO STUDIO · <a href="privacy.html" data-i18n="nav.privacy">Конфиденциальность</a></p>
+    </div>
+  </footer>
 `;
 function createProductCard(product) {
    return `
@@ -59,4 +60,8 @@ favicon.href = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewB
 document.head.appendChild(favicon);
 if (typeof applyTranslations === "function") {
   applyTranslations();
+  const mainElement = document.querySelector("main");
+if (mainElement && !mainElement.id) {
+  mainElement.id = "main-content";
+}
 }

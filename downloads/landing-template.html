@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ИЗМЕНИ: название страницы и описание для поиска -->
+  <title>ИЗМЕНИ: Название проекта</title>
+  <meta name="description" content="ИЗМЕНИ: короткое описание страницы">
+
+  <style>
+    /* ИЗМЕНИ: цвета, ширину и скругления можно менять здесь */
+    :root {
+      --color-bg: #f7f5fb;
+      --color-surface: #ffffff;
+      --color-text: #222222;
+      --color-muted: #666666;
+      --color-accent: #6a4cff;
+      --radius: 12px;
+      --width: 960px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--width);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header { background-color: var(--color-surface); padding: 16px 0; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    header a { color: var(--color-text); text-decoration: none; margin-left: 16px; }
+
+    .hero { padding: 64px 0; text-align: center; }
+    .hero h1 { font-size: 36px; margin: 0 0 16px; }
+    .hero p { color: var(--color-muted); max-width: 600px; margin: 0 auto 24px; }
+
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      background-color: var(--color-accent);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius);
+    }
+
+    .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); padding-bottom: 48px; }
+    .card { background-color: var(--color-surface); border-radius: var(--radius); padding: 24px; }
+
+    section { padding: 32px 0; }
+    footer { padding: 24px 0; text-align: center; color: var(--color-muted); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <!-- ИЗМЕНИ: название проекта -->
+      <strong>Название проекта</strong>
+      <nav>
+        <a href="#services">Услуги</a>
+        <a href="#about">О нас</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero container">
+      <!-- ИЗМЕНИ: главный заголовок и описание -->
+      <h1>Заголовок вашего проекта</h1>
+      <p>Одним-двумя предложениями расскажите, что вы делаете и для кого.</p>
+      <a class="button" href="#contact">Связаться</a>
+    </div>
+
+    <section id="services" class="container">
+      <h2>Услуги</h2>
+      <div class="cards">
+        <!-- ИЗМЕНИ: три карточки (можно копировать блок card, чтобы добавить ещё) -->
+        <div class="card"><h3>Первая услуга</h3><p>Короткое описание.</p></div>
+        <div class="card"><h3>Вторая услуга</h3><p>Короткое описание.</p></div>
+        <div class="card"><h3>Третья услуга</h3><p>Короткое описание.</p></div>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2>О нас</h2>
+      <!-- ИЗМЕНИ: расскажите о себе -->
+      <p>Здесь расскажите, кто вы и чем занимаетесь.</p>
+    </section>
+
+    <section id="contact" class="container">
+      <h2>Контакты</h2>
+      <!-- ИЗМЕНИ: замените адрес почты на свой -->
+      <a class="button" href="mailto:ИЗМЕНИ@example.com">Написать письмо</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <!-- ИЗМЕНИ: название и год -->
+      <p>&copy; 2026 Название проекта</p>
+    </div>
+  </footer>
+</body>
+</html>

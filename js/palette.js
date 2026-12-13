@@ -31,7 +31,7 @@ function generateColors() {
   return result;
 }
 
-// Выбирает чёрный или белый текст, чтобы он читался на цвете
+// Выбирает тёмный или белый текст, чтобы он читался на цвете
 function textColorFor(hex) {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
@@ -114,10 +114,10 @@ function copyToClipboard(text, successMessage) {
     navigator.clipboard.writeText(text).then(function () {
       showMessage(successMessage);
     }).catch(function () {
-      showMessaget("palette.copyFail");
+      showMessage(t("palette.copyFail"));
     });
   } else {
-    showMessaget("palette.copyFail");
+    showMessage(t("palette.copyFail"));
   }
 }
 
@@ -147,13 +147,13 @@ function setupPalette() {
 
     const copyButton = event.target.closest("button[data-copy]");
     if (copyButton) {
-      copyToClipboard(copyButton.dataset.copy.toUpperCase)(),t("palette.copied");
+      copyToClipboard(copyButton.dataset.copy.toUpperCase(), t("palette.copied"));
     }
   });
 
   if (copyCssButton) {
     copyCssButton.addEventListener("click", function () {
-      copyToClipboard(document.getElementById)("palette-css").textContent,t("palette.cssCopied");
+      copyToClipboard(document.getElementById("palette-css").textContent, t("palette.cssCopied"));
     });
   }
 

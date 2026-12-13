@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Генератор вариантов названий для проекта или бренда.">
+  <title>Генератор названий — CREATE MICRO STUDIO</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <h1 data-i18n="brand.title">Генератор названий</h1>
+    <p data-i18n="brand.intro">Введи ключевое слово и выбери стиль. Мы подберём варианты названий. Прежде чем использовать название, проверь, не занято ли оно.</p>
+
+    <div class="lab-controls">
+      <label for="n-word" data-i18n="brand.word">Ключевое слово (лучше латиницей)</label>
+      <input type="text" id="n-word" data-i18n-placeholder="brand.wordPh" placeholder="например: font">
+
+      <label for="n-style" data-i18n="brand.style">Стиль</label>
+      <select id="n-style">
+        <option value="tech" data-i18n="brand.styleTech">Технологичный</option>
+        <option value="soft" data-i18n="brand.styleSoft">Мягкий</option>
+        <option value="bold" data-i18n="brand.styleBold">Сильный</option>
+      </select>
+    </div>
+
+    <p><button class="button" id="n-generate" data-i18n="brand.generate">Придумать названия</button></p>
+
+    <div class="card-grid" id="name-list"></div>
+
+    <p class="status" data-i18n="brand.hint">Это случайные комбинации. Они могут совпадать с существующими брендами.</p>
+    <p id="name-message"></p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/brand.js"></script>
+</body>
+</html>

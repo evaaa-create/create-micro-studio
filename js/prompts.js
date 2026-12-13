@@ -26,16 +26,13 @@ function buildPrompt() {
 function copyText(text, messageId) {
   const message = document.getElementById(messageId);
   if (!text) return;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(function () {
-      if (message) message.textContent = t("common.copied");
-    }).catch(function () {
-      if (message) message.textContent = t("palette.copyFail");
-    });
-  } else if (message) {
+  copyTextToClipboard(text).then(function (ok) {
+    if (message) message.textContent = ok ? t("common.copied") : t("palette.copyFail");
+  });
+}  
+  if (message) {
     message.textContent = t("palette.copyFail");
   }
-}
 
 function setupBuilder() {
   const ids = ["b-role", "b-task", "b-context", "b-format", "b-tone"];

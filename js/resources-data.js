@@ -18,5 +18,15 @@ const resources = [
     file: "downloads/prompts-for-websites.txt",
     type: "TXT",
     date: "2026-12-12"
+  },
+    {
+    id: "landing-template",
+    title: "Шаблон сайта-визитки",
+    title_uz: "Vizitka-sayt shabloni",
+    description: "Один HTML-файл: шапка, услуги, о себе и контакты. Меняй тексты и цвета.",
+    description_uz: "Bitta HTML fayl: sarlavha, xizmatlar, men haqimda va aloqa. Matn va ranglarni o'zgartiring.",
+    file: "downloads/landing-template.html",
+    type: "HTML",
+    date: "2026-12-12"
   }
 ];
