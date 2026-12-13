@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Конструктор промптов и подборка готовых промптов для нейросетей.">
+  <title>Промпты для нейросетей — CREATE MICRO STUDIO</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+  <h1 data-i18n="prompts.title">Промпты для нейросетей</h1>
+  <p data-i18n="prompts.intro">Промпт — это текст-инструкция, которую ты даёшь нейросети. Чем точнее инструкция, тем лучше ответ.</p>
+
+  <h2 data-i18n="builder.title">Конструктор промптов</h2>
+  <p data-i18n="builder.hint">Заполни поля, и справа появится готовый промпт. Пустые поля можно пропустить.</p>
+
+  <div class="lab">
+    <div class="lab-controls">
+      <label for="b-role" data-i18n="builder.role">Роль (кем должна быть нейросеть)</label>
+      <input type="text" id="b-role" data-i18n-placeholder="builder.rolePh" placeholder="например: редактор сайтов">
+
+      <label for="b-task" data-i18n="builder.task">Задача</label>
+      <textarea id="b-task" rows="3" data-i18n-placeholder="builder.taskPh" placeholder="например: придумай 5 названий для магазина шрифтов"></textarea>
+
+      <label for="b-context" data-i18n="builder.context">Контекст (что нужно знать)</label>
+      <textarea id="b-context" rows="3" data-i18n-placeholder="builder.contextPh" placeholder="например: аудитория — начинающие дизайнеры в Узбекистане"></textarea>
+
+      <label for="b-format" data-i18n="builder.format">Формат ответа</label>
+      <input type="text" id="b-format" data-i18n-placeholder="builder.formatPh" placeholder="например: список из 5 пунктов">
+
+      <label for="b-tone" data-i18n="builder.tone">Тон</label>
+      <select id="b-tone">
+        <option value="" data-i18n="builder.toneNone">Не указывать</option>
+        <option value="дружелюбный" data-i18n="builder.toneFriendly">Дружелюбный</option>
+        <option value="деловой" data-i18n="builder.toneBusiness">Деловой</option>
+        <option value="простой, без сложных слов" data-i18n="builder.toneSimple">Простой</option>
+        <option value="с юмором" data-i18n="builder.toneHumor">С юмором</option>
+      </select>
+    </div>
+
+    <div class="lab-preview">
+      <h2 data-i18n="builder.result">Готовый промпт</h2>
+      <pre class="prompt-text" id="builder-output"></pre>
+      <button class="button" id="copy-builder" data-i18n="common.copy">Скопировать</button>
+      <p id="builder-message"></p>
+    </div>
+  </div>
+
+  <h2 data-i18n="library.title">Подборка промптов</h2>
+  <p data-i18n="library.hint">Подборка пополняется вручную. Свежие промпты помечены «Новое» семь дней.</p>
+
+  <div class="filters">
+    <input type="text" id="prompt-search" data-i18n-placeholder="library.search" placeholder="Поиск по промптам">
+    <select id="prompt-category"></select>
+        <label>
+      <input type="checkbox" id="prompt-fav-only">
+      <span data-i18n="library.favOnly">Только избранное</span>
+    </label>
+  </div>
+
+  <div class="card-grid" id="prompt-list"></div>
+      <h2 data-i18n="my.title">Мои промпты</h2>
+    <p data-i18n="my.hint">Твои промпты хранятся только в этом браузере и не отправляются на сайт. Если очистить данные браузера, они пропадут.</p>
+
+    <div class="lab-controls">
+      <label for="my-title" data-i18n="my.titleLabel">Название</label>
+      <input type="text" id="my-title" maxlength="80">
+
+      <label for="my-text" data-i18n="my.textLabel">Текст промпта</label>
+      <textarea id="my-text" rows="4" maxlength="2000"></textarea>
+
+      <button class="button" id="my-add" type="button" data-i18n="my.add">Добавить</button>
+      <p id="my-message" class="status" aria-live="polite"></p>
+    </div>
+
+    <div class="card-grid" id="my-list"></div>
+</main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/prompts-data.js"></script>
+  <script src="js/prompts.js"></script>
+</body>
+</html>

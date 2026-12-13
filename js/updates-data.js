@@ -1,5 +1,12 @@
 const updates = [
   {
+    date: "2026-12-13",
+    title: "24 готовые пары шрифтов",
+    title_uz: "24 ta tayyor shrift juftligi",
+    text: "В Font Pair Lab готовые пары разделены по настроениям: элегантные, современные, смелые, спокойные, игривые и технологичные.",
+    text_uz: "Font Pair Labda tayyor juftliklar kayfiyat bo'yicha ajratilgan: nafis, zamonaviy, dadil, sokin, o'ynoqi va texnologik."
+  },
+  {
     date: "2026-12-12",
     title: "Бесплатные ресурсы",
     title_uz: "Bepul resurslar",

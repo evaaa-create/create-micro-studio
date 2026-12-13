@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Генератор цветовых палитр с закреплением цветов и экспортом в CSS.">
+  <title>Генератор палитр — CREATE MICRO STUDIO</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+  <h1 data-i18n="palette.title">Генератор цветовых палитр</h1>
+  <p data-i18n="palette.intro">Нажми кнопку или пробел, чтобы получить новую палитру. Закрепи понравившийся цвет, и он останется при следующей генерации.</p>
+
+  <button class="button" id="new-palette" data-i18n="palette.new">Новая палитра</button>
+
+  <div class="palette" id="palette"></div>
+
+  <h2 data-i18n="palette.export">Экспорт</h2>
+  <pre class="code-block" id="palette-css"></pre>
+  <button class="button" id="copy-palette-css" data-i18n="palette.copyCss">Скопировать CSS</button>
+  <p id="palette-message"></p>
+</main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/palette.js"></script>
+</body>
+</html>

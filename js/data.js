@@ -1,45 +1,82 @@
 const products = [
-    {
-        id: "font-pair-lab",
-        name: "Font Pair Lab",
-        category:"Инструменты",
-        description: "Подбор сочетаний шрифтов для заголовков и текста",
-        description_uz: "Shriftlar juftligini tanlash, jonli ko'rinish va CSS eksporti.",
-        details:"Онлайн-инструмент для дизайнеров, маркетологов и видеомонтажеров. Выбираешь шрифт для заголовка и для основного текста и сразу видишь результат.",
-        price: "Бесплатно",
-        status: "Первая версия"
-    },
-    {
-        id: "palette-studio",
-        name:"Palette Studio",
-        categoty:"Инструменты",
-        description:"Генератор цветовых палитр.",
-        description_uz: "Ranglar palitrasi generatori.",
-        details:"Инструмент для подбора и сохранения цветовых палитр для сайтов, презентаций и видео.",
-        price:"Бесплатно",
-        status:"Первая версия"
-    },
-    {
-        id:"template-store",
-        name:"Template Store",
-        category:"Шаблоны",
-        description:"Цифровые шаблоны и готовые ресурсы",
-        description_uz: "Tayyor shablonlar katalogi.",
-        details:"Готовые шаблоны для соц сетей, презентаций и сайтов, которые можно скачать и использовать.",
-        price:"Цена уточняется",
-        status:"Планируется"
-    },
-    {
-        id:"brand-name-generator",
-        name:"Brand Name Generator",
-        category:"Инструменты",
-        discription:"Генератор названий для брендов и проектов.",
-        description_uz: "Brend nomlari generatori.",
-        details:"Помогает придумать название для бренда, проекта или канала.",
-        price:"Бесплатно",
-        status:"Первая версия"
-    },
-    {
+  {
+    id: "font-pair-lab",
+    name: "Font Pair Lab",
+    category: "Инструменты",
+    description: "Подбор сочетаний шрифтов с кириллицей: предпросмотр, цвета, готовые пары и экспорт CSS.",
+    description_uz: "Kirill alifbosini qo'llab-quvvatlaydigan shriftlar juftligini tanlash: ko'rinish, ranglar, tayyor juftliklar va CSS eksporti.",
+    details: "Выбирай шрифты для заголовка и текста, меняй цвета, сохраняй пары в браузере и скачивай готовый CSS. Проверка контраста подскажет, хорошо ли читается текст.",
+    details_uz: "Sarlavha va matn uchun shriftlarni tanlang, ranglarni o'zgartiring, juftliklarni brauzerda saqlang va tayyor CSS ni yuklab oling. Kontrast tekshiruvi matn yaxshi o'qilishini ko'rsatadi.",
+    price: "Бесплатно",
+    status: "Первая версия",
+    url: "font-pair-lab.html"
+  },
+  {
+    id: "palette-generator",
+    name: "Генератор палитр",
+    name_uz: "Ranglar palitrasi generatori",
+    category: "Инструменты",
+    description: "Случайные гармоничные палитры из 5 цветов: закрепляй понравившиеся и копируй коды.",
+    description_uz: "5 ta rangdan iborat tasodifiy uyg'un palitralar: yoqqanlarini mahkamlang va kodlarini nusxalang.",
+    details: "Нажми кнопку или пробел, закрепи нужные цвета, скопируй HEX-коды или готовый CSS с переменными.",
+    details_uz: "Tugmani yoki probelni bosing, kerakli ranglarni mahkamlang, HEX kodlarini yoki o'zgaruvchilar bilan tayyor CSS ni nusxalang.",
+    price: "Бесплатно",
+    status: "Первая версия",
+    url: "palette.html"
+  },
+  {
+    id: "prompts-lab",
+    name: "Промпты для нейросетей",
+    name_uz: "Neyrotarmoqlar uchun promptlar",
+    category: "Инструменты",
+    description: "Конструктор промптов и подборка готовых на русском и узбекском.",
+    description_uz: "Prompt konstruktori va rus hamda o'zbek tillaridagi tayyor promptlar to'plami.",
+    details: "Собери промпт из полей, найди готовый в подборке, добавь в избранное или сохрани свой. Подборка пополняется вручную.",
+    details_uz: "Maydonlardan prompt tuzing, to'plamdan tayyorini toping, sevimlilarga qo'shing yoki o'zingiznikini saqlang. To'plam qo'lda to'ldirib boriladi.",
+    price: "Бесплатно",
+    status: "Первая версия",
+    url: "prompts.html"
+  },
+  {
+    id: "contrast-checker",
+    name: "Проверка контрастности",
+    name_uz: "Kontrast tekshiruvi",
+    category: "Инструменты",
+    description: "Проверка читаемости текста на фоне по стандарту WCAG.",
+    description_uz: "Matnning fonda o'qilishini WCAG standarti bo'yicha tekshirish.",
+    details: "Выбери цвет текста и фона и узнай контраст и результат по уровням AA и AAA.",
+    details_uz: "Matn va fon rangini tanlang va kontrastni hamda AA va AAA darajalari bo'yicha natijani bilib oling.",
+    price: "Бесплатно",
+    status: "Первая версия",
+    url: "contrast.html"
+  },
+  {
+    id: "brand-name-generator",
+    name: "Генератор названий",
+    name_uz: "Nomlar generatori",
+    category: "Инструменты",
+    description: "Варианты названий для проекта или бренда в трёх стилях.",
+    description_uz: "Loyiha yoki brend uchun uch xil uslubdagi nom variantlari.",
+    details: "Введи ключевое слово, выбери стиль и получи 12 вариантов. Перед использованием проверь, не занято ли название.",
+    details_uz: "Kalit so'z kiriting, uslubni tanlang va 12 ta variant oling. Foydalanishdan oldin nom band emasligini tekshiring.",
+    price: "Бесплатно",
+    status: "Первая версия",
+    url: "brand.html"
+  },
+  {
+    id: "landing-template",
+    name: "Шаблон сайта-визитки",
+    name_uz: "Vizitka-sayt shabloni",
+    category: "Шаблоны",
+    description: "Бесплатный шаблон сайта-визитки в одном HTML-файле.",
+    description_uz: "Bitta HTML fayldagi bepul vizitka-sayt shabloni.",
+    details: "Шапка, услуги, о себе и контакты. Скачай на странице «Ресурсы» и замени тексты и цвета.",
+    details_uz: "Sarlavha, xizmatlar, men haqimda va aloqa. «Resurslar» sahifasidan yuklab oling va matn hamda ranglarni almashtiring.",
+    price: "Бесплатно",
+    status: "Первая версия",
+    url: "resources.html"
+  },
+  {
     id: "font-pair-pack",
     name: "Font Pair Pack",
     category: "Шаблоны",

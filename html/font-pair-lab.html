@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Подбор сочетаний шрифтов с кириллицей и экспорт CSS.">
+  <title>Font Pair Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=Montserrat&family=Roboto&family=Rubik&family=Raleway&family=Oswald&family=Playfair+Display&family=Lora&family=PT+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <h1>Font Pair Lab</h1>
+    <p data-i18n="lab.intro">Выбери шрифты для заголовка и текста и сразу смотри результат.</p>
+
+    <div class="lab">
+      <div class="lab-controls">
+        <label>
+          <span data-i18n="lab.headingFont">Шрифт заголовка</span>
+          <select id="heading-font"></select>
+        </label>
+
+        <label>
+          <span data-i18n="lab.bodyFont">Шрифт текста</span>
+          <select id="body-font"></select>
+        </label>
+
+        <label>
+          <span data-i18n="lab.headingText">Текст заголовка</span>
+          <input id="heading-text" type="text">
+        </label>
+
+        <label>
+          <span data-i18n="lab.bodyText">Основной текст</span>
+          <textarea id="body-text" rows="4"></textarea>
+        </label>
+
+        <label>
+          <span data-i18n="lab.colorBg">Цвет фона</span>
+          <input id="color-bg" type="color" value="#ffffff">
+        </label>
+
+        <label>
+          <span data-i18n="lab.colorText">Цвет текста</span>
+          <input id="color-text" type="color" value="#222222">
+        </label>
+
+        <label>
+          <span data-i18n="lab.colorHeading">Цвет заголовка</span>
+          <input id="color-heading" type="color" value="#222222">
+        </label>
+
+        <div class="lab-buttons">
+          <button id="random-pair" class="button" type="button" data-i18n="lab.random">Случайная пара</button>
+          <button id="save-pair" class="button" type="button" data-i18n="lab.save">Сохранить пару</button>
+        </div>
+      </div>
+
+      <div class="lab-preview card">
+        <h2 id="preview-heading"></h2>
+        <p id="preview-body"></p>
+      </div>
+    </div>
+
+    <p id="contrast-info" class="status" aria-live="polite"></p>
+
+    <h2 data-i18n="lab.presetsTitle">Готовые пары</h2>
+    <div class="filters">
+      <select id="mood-select"></select>
+    </div>
+    <div id="preset-list" class="card-grid"></div>
+
+    <h2 data-i18n="lab.savedTitle">Сохранённые пары</h2>
+    <p id="save-message" class="status" aria-live="polite"></p>
+    <div id="saved-list" class="card-grid"></div>
+
+    <h2 data-i18n="lab.exportTitle">Экспорт</h2>
+    <p data-i18n="lab.exportHint">Скопируй готовый код для своего проекта.</p>
+    <pre id="export-code" class="code-block"></pre>
+    <div class="lab-buttons">
+      <button id="copy-css" class="button" type="button" data-i18n="lab.copyCode">Скопировать код</button>
+      <button id="download-css" class="button" type="button" data-i18n="lab.downloadCss">Скачать файл CSS</button>
+    </div>
+    <p id="copy-message" class="status" aria-live="polite"></p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/contrast.js"></script>
+  <script src="js/fonts.js"></script>
+  <script src="js/pairs.js"></script>
+  <script src="js/font-pair-lab.js"></script>
+</body>
+</html>

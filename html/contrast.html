@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Проверка контрастности текста и фона по стандарту WCAG.">
+  <title>Проверка контрастности — CREATE MICRO STUDIO</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <h1 data-i18n="contrast.title">Проверка контрастности</h1>
+    <p data-i18n="contrast.intro">Проверь, достаточно ли читается текст на фоне. Это важно для людей со слабым зрением.</p>
+
+    <div class="contrast-controls">
+      <div>
+        <label for="c-fg" data-i18n="contrast.fg">Цвет текста</label>
+        <input type="color" id="c-fg" value="#222222">
+      </div>
+      <div>
+        <label for="c-bg" data-i18n="contrast.bg">Цвет фона</label>
+        <input type="color" id="c-bg" value="#ffffff">
+      </div>
+    </div>
+
+    <button class="button" id="c-swap" data-i18n="contrast.swap">Поменять местами</button>
+
+    <div class="contrast-preview" id="contrast-preview">
+      <p data-i18n="contrast.sample">Пример текста: так будет выглядеть ваш текст на этом фоне.</p>
+    </div>
+
+    <p class="contrast-ratio" id="contrast-ratio"></p>
+    <ul class="contrast-results" id="contrast-results"></ul>
+    <p data-i18n="contrast.hint">Крупный текст — от 24px или от примерно 19px жирным.</p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/contrast.js"></script>
+</body>
+</html>

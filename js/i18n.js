@@ -1,5 +1,29 @@
 const translations = {
   ru: {
+    "theme.toggle": "Переключить тёмную и светлую тему",
+    "products.title": "Продукты",
+    "products.intro": "Всё, что мы делаем: бесплатные инструменты, шаблоны и планы.",
+    "catalog.details": "Подробнее",
+    "catalog.back": "← Все продукты",
+    "catalog.searchPh": "Поиск по продуктам",
+    "catalog.openTool": "Открыть инструмент",
+    "catalog.openTemplate": "Перейти к скачиванию",
+    "catalog.waitlist": "В список ожидания",
+    "guide.title": "Как опубликовать сайт бесплатно",
+    "guide.intro": "Пошаговое руководство для новичков: от одного файла до живого сайта на GitHub Pages. Это тот же путь, который мы прошли сами.",
+    "guide.warn": "Всё, что ты загружаешь в публичный репозиторий, видят все. Не загружай пароли, ключи и личные документы.",
+    "guide.link": "Руководство: как опубликовать сайт",
+    "library.favOnly": "Только избранное",
+    "library.favToggle": "Добавить в избранное или убрать",
+    "my.title": "Мои промпты",
+    "my.hint": "Твои промпты хранятся только в этом браузере и не отправляются на сайт. Если очистить данные браузера, они пропадут.",
+    "my.titleLabel": "Название",
+    "my.textLabel": "Текст промпта",
+    "my.add": "Добавить",
+    "my.empty": "Пока нет своих промптов.",
+    "my.saved": "Промпт добавлен!",
+    "my.needText": "Введи название и текст.",
+    "common.delete": "Удалить",
     "lab.intro": "Выбери шрифты для заголовка и текста и сразу смотри результат.",
     "lab.headingFont": "Шрифт заголовка",
     "lab.bodyFont": "Шрифт текста",
@@ -171,6 +195,30 @@ const translations = {
   },
 
   uz: {
+    "theme.toggle": "Qorong'i va yorug' mavzuni almashtirish",
+    "products.title": "Mahsulotlar",
+    "products.intro": "Biz qilayotgan hamma narsa: bepul vositalar, shablonlar va rejalar.",
+    "catalog.details": "Batafsil",
+    "catalog.back": "← Barcha mahsulotlar",
+    "catalog.searchPh": "Mahsulotlar bo'yicha qidiruv",
+    "catalog.openTool": "Vositani ochish",
+    "catalog.openTemplate": "Yuklab olishga o'tish",
+    "catalog.waitlist": "Kutish ro'yxatiga",
+    "guide.title": "Saytni bepul qanday e'lon qilish",
+    "guide.intro": "Yangi boshlovchilar uchun bosqichma-bosqich qo'llanma: bitta fayldan GitHub Pages'dagi tayyor saytgacha. Bu o'zimiz bosib o'tgan yo'lning o'zi.",
+    "guide.warn": "Ochiq repozitoriyga yuklagan hamma narsangizni hamma ko'ra oladi. Parollar, kalitlar va shaxsiy hujjatlarni yuklamang.",
+    "guide.link": "Qo'llanma: saytni qanday e'lon qilish",
+    "library.favOnly": "Faqat sevimlilar",
+    "library.favToggle": "Sevimlilarga qo'shish yoki olib tashlash",
+    "my.title": "Mening promptlarim",
+    "my.hint": "Promptlaringiz faqat shu brauzerda saqlanadi va saytga yuborilmaydi. Brauzer ma'lumotlarini tozalasangiz, ular yo'qoladi.",
+    "my.titleLabel": "Nomi",
+    "my.textLabel": "Prompt matni",
+    "my.add": "Qo'shish",
+    "my.empty": "Hozircha o'z promptlaringiz yo'q.",
+    "my.saved": "Prompt qo'shildi!",
+    "my.needText": "Nom va matnni kiriting.",
+    "common.delete": "O'chirish", 
     "lab.intro": "Sarlavha va matn uchun shriftlarni tanlang va natijani darrov ko'ring.",
     "lab.headingFont": "Sarlavha shrifti",
     "lab.bodyFont": "Matn shrifti",
@@ -345,6 +393,9 @@ const translations = {
 // Слова из данных (категории, статусы, цены), которые показываем по-узбекски
 const valueTranslations = {
   uz: {
+    "Игривый": "O'ynoqi",
+    "Работа": "Ish",
+    "Соцсети": "Ijtimoiy tarmoqlar",
     "Элегантный": "Nafis",
     "Современный": "Zamonaviy",
     "Смелый": "Dadil",
@@ -414,6 +465,7 @@ function applyTranslations() {
     const text = dict[element.dataset.i18n];
     if (text) element.textContent = text;
   });
+    updateThemeButton();
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
     const text = dict[element.dataset.i18nPlaceholder];
@@ -429,3 +481,46 @@ document.addEventListener("click", function (event) {
   const button = event.target.closest("[data-lang]");
   if (button) setLanguage(button.dataset.lang);
 });
+// ---------- Тема оформления ----------
+function getTheme() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem("theme");
+  } catch (error) {
+    saved = null;
+  }
+  if (saved === "dark" || saved === "light") return saved;
+
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return prefersDark ? "dark" : "light";
+}
+
+let currentTheme = getTheme();
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", currentTheme);
+}
+
+function updateThemeButton() {
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+    button.textContent = currentTheme === "dark" ? "☀" : "🌙";
+    button.setAttribute("aria-label", t("theme.toggle"));
+  });
+}
+
+function toggleTheme() {
+  currentTheme = currentTheme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("theme", currentTheme);
+  } catch (error) {
+    // тема просто не запомнится
+  }
+  applyTheme();
+  updateThemeButton();
+}
+
+document.addEventListener("click", function (event) {
+  if (event.target.closest("[data-theme-toggle]")) toggleTheme();
+});
+
+applyTheme();

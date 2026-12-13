@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1 .0">
+      <meta name="description" content="Каталог продуктов CREATE MICRO STUDIO.">
+      <title>Продукты</title>
+      <link rel="stylesheet" href="css/tokens.css">
+      <link rel="stylesheet" href="style.css"> 
+    </head>
+    <body>
+         <div id="site-header"></div>
+
+       
+<main class="container">
+  <h1 data-i18n="products.title">Продукты</h1>
+<p data-i18n="products.intro">Всё, что мы делаем: бесплатные инструменты, шаблоны и планы.</p>
+
+<div class="filters">
+  <input type="text" id="search-input">
+  <select id="category-select"></select>
+</div>
+
+<div class="card-grid" id="product-list"></div>
+</main>
+       <div id="site-footer"></div>
+
+       <script src="js/data.js"></script>
+       <script src="js/i18n.js"></script>
+       <script src="js/components.js"></script> 
+       <script src="js/catalog.js">S</script>
+    </body>
+</html>

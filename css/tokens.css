@@ -15,3 +15,12 @@
     --radius-m:8px;
     --page-width:960px;
 }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #15131c;
+  --color-surface: #1f1c2b;
+  --color-text: #ecebf3;
+  --color-text-muted: #b4b1c4;
+  --color-accent: #8b7bff;
+  --color-border: #38344a;
+}
